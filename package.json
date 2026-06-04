@@ -1,0 +1,40 @@
+{
+  "name": "t3-agent-passport",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Verifiable Agent Passport — an MCP server that gives AI agents a Terminal 3 verifiable identity to transact on a user's behalf using selective-disclosure credentials, under scoped, revocable Data Tokens.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "spike": "tsx scripts/spike.ts",
+    "verifier": "tsx src/verifier/server.ts",
+    "mcp": "tsx src/agent/mcp-server.ts",
+    "cli": "tsx src/cli/index.ts",
+    "demo": "tsx src/cli/index.ts demo"
+  },
+  "dependencies": {
+    "@mattrglobal/bbs-signatures": "^2.0.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@terminal3/bbs_vc": "^0.2.36",
+    "@terminal3/revoke_vc": "^0.1.33",
+    "@terminal3/vc_core": "^0.0.37",
+    "@terminal3/verify_vc": "^0.0.38",
+    "@terminal3/verify_vp": "^0.0.48",
+    "commander": "^15.0.0",
+    "ethers": "^6.16.0",
+    "jose": "^6.2.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  }
+}

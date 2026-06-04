@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+
+# Runtime state (stored credentials, audit log, data tokens)
+data/
+
+# Spike scratch output
+scripts/.spike-*.json
