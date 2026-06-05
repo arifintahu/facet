@@ -6,6 +6,7 @@ dist/
 
 # Runtime state (stored credentials, audit log, data tokens)
 data/
+demo/
 
 # Spike scratch output
 scripts/.spike-*.json
