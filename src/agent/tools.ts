@@ -15,7 +15,7 @@ function text(payload: unknown): CallToolResult {
 }
 
 /**
- * Register the Verifiable Agent Passport tools on an MCP server. Any MCP client
+ * Register the Facet agent tools on an MCP server. Any MCP client
  * (Claude Code / Desktop) can then give its agent a Terminal 3 verifiable
  * identity and transact with selective-disclosure credentials.
  */

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "t3-agent-passport": {
+    "facet": {
       "command": "npx",
       "args": ["tsx", "src/agent/mcp-server.ts"]
     }

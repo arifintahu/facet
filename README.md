@@ -1,4 +1,6 @@
-# Verifiable Agent Passport
+# Facet
+
+*Reveal one facet of your identity; keep the rest dark.*
 
 **An MCP server that gives any AI agent a Terminal 3 verifiable identity, so it can transact on a user's behalf by proving facts about them — without ever exposing the underlying personal data.**
 
@@ -69,10 +71,10 @@ npm run cli -- audit        # print the tamper-evident audit log
 
 ### Use it from Claude (MCP)
 
-A project-scoped [`.mcp.json`](.mcp.json) is included. From Claude Code in this directory the `t3-agent-passport` server is auto-discovered; or register it manually:
+A project-scoped [`.mcp.json`](.mcp.json) is included. From Claude Code in this directory the `facet` server is auto-discovered; or register it manually:
 
 ```bash
-claude mcp add t3-agent-passport -- npx tsx src/agent/mcp-server.ts
+claude mcp add facet -- npx tsx src/agent/mcp-server.ts
 ```
 
 Then ask Claude: *"Show me your agent identity, grant yourself a data token, and buy a bottle of whisky."* It will call `get_agent_identity`, `issue_data_token`, and `request_purchase`, and you'll see it prove eligibility without leaking PII. See [`docs/DEMO.md`](docs/DEMO.md).

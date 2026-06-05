@@ -28,5 +28,5 @@ export function addressFromDid(did: string): string | undefined {
  */
 export function sessionMessage(challenge: string, vp: VerifiablePresentation): string {
   const digest = createHash("sha256").update(stableStringify(vp)).digest("hex");
-  return `t3-passport-session|${challenge}|${digest}`;
+  return `facet-session|${challenge}|${digest}`;
 }

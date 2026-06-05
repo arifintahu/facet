@@ -85,7 +85,7 @@ Verifier.createChallenge() ──▶ { challenge, verifierId, requiredClaims, pu
 Agent.preparePresentation():
    pick an active in-scope Data Token (else refuse)
    vp        = buildPresentation(userDid, [ derive(credential, requiredClaims) ])
-   agentSig  = sign( "t3-passport-session|" + challenge + "|" + sha256(stableStringify(vp)) )  with the AGENT key
+   agentSig  = sign( "facet-session|" + challenge + "|" + sha256(stableStringify(vp)) )  with the AGENT key
    envelope  = { item, verifierId, challenge, vp, dataToken, agentDid, agentSig }
 
 Verifier.evaluate(envelope):  // every check independent of the agent

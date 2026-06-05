@@ -33,7 +33,7 @@ export interface DataTokenStatus {
 }
 
 /**
- * The Verifiable Agent Passport: an agent identity plus a held credential, a set
+ * Facet — the agent's passport: an agent identity plus a held credential, a set
  * of user-signed Data Tokens bounding what it may disclose, and a tamper-evident
  * audit log. The agent never holds the user's signing authority — each grant is
  * a separate, revocable, time-boxed, usage-limited Data Token signed by the user.

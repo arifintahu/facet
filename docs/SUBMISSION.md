@@ -1,4 +1,4 @@
-# Submission — Verifiable Agent Passport
+# Submission — Facet
 
 **Track:** $300 — Best Agent utilising Terminal 3 Agent Auth SDK (also submitting to the $200 Bug Discovery track — see [`BUGS.md`](BUGS.md)).
 **Contact:** miftahul97@gmail.com
@@ -13,7 +13,7 @@ Agents that act for us currently must either receive our raw identity data (a pr
 
 ## What we built
 
-- A **TypeScript MCP server** (`t3-agent-passport`) exposing 8 tools: `get_agent_identity`, `get_marketplace_policy`, `list_data_tokens`, `issue_data_token`, `request_purchase`, `present_proof`, `revoke_data_token`, `get_audit_log`.
+- A **TypeScript MCP server** (`facet`) exposing 8 tools: `get_agent_identity`, `get_marketplace_policy`, `list_data_tokens`, `issue_data_token`, `request_purchase`, `present_proof`, `revoke_data_token`, `get_audit_log`.
 - A **mock age- + KYC-gated marketplace** verifier and a **CLI** so the whole story runs with `npm run demo` and inside Claude.
 - A faithful implementation of T3N's **Data Token** (user-signed, scoped, time-boxed, usage-limited, revocable) and **Smart Verifiable Credential** (attribute-condition disclosure) concepts.
 

@@ -28,12 +28,12 @@ A project-scoped `.mcp.json` is already in the repo root:
 ```json
 {
   "mcpServers": {
-    "t3-agent-passport": { "command": "npx", "args": ["tsx", "src/agent/mcp-server.ts"] }
+    "facet": { "command": "npx", "args": ["tsx", "src/agent/mcp-server.ts"] }
   }
 }
 ```
 
-- **Claude Code:** open this folder; approve the `t3-agent-passport` server. Or: `claude mcp add t3-agent-passport -- npx tsx src/agent/mcp-server.ts`
+- **Claude Code:** open this folder; approve the `facet` server. Or: `claude mcp add facet -- npx tsx src/agent/mcp-server.ts`
 - **Claude Desktop:** add the same block to `claude_desktop_config.json` (use an absolute path to `src/agent/mcp-server.ts` and set the working directory to this repo).
 
 ### 2. Suggested prompts

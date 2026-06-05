@@ -46,8 +46,8 @@ function printOutcome(outcome: VerificationOutcome | null): void {
 
 const program = new Command();
 program
-  .name("t3-passport")
-  .description("Verifiable Agent Passport — a Terminal 3 Agent Auth SDK demo")
+  .name("facet")
+  .description("Facet — selective-disclosure identity for AI agents (Terminal 3 Agent Auth SDK)")
   .version("0.1.0");
 
 program
@@ -152,7 +152,7 @@ program
   .description("Run the full scripted story end-to-end (ephemeral, deterministic)")
   .action(async () => {
     const hr = "─".repeat(64);
-    console.log(`\n${hr}\n  TERMINAL 3 — VERIFIABLE AGENT PASSPORT DEMO\n${hr}`);
+    console.log(`\n${hr}\n  FACET — SELECTIVE-DISCLOSURE AGENT DEMO (Terminal 3 Agent Auth SDK)\n${hr}`);
 
     console.log(`\n[1] Identities`);
     const world = await createWorld();
