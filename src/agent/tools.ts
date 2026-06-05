@@ -122,6 +122,7 @@ export function registerTools(server: McpServer, world: World): void {
           item: args.item,
           approved: outcome.approved,
           orderId: outcome.orderId ?? null,
+          usedToken: env.dataToken.payload.jti,
           disclosed: outcome.disclosed,
           reasons: outcome.reasons,
           note: "PII (birthDate, documentNumber, name) was never disclosed to the verifier.",
@@ -156,6 +157,7 @@ export function registerTools(server: McpServer, world: World): void {
         saveWorld(world);
         return text({
           requested: args.reveal,
+          usedToken: env.dataToken.payload.jti,
           disclosed: disclosedSubjectOf(env.vp),
           cryptographicallyValid: res.isValid,
           message: res.message,
@@ -177,6 +179,20 @@ export function registerTools(server: McpServer, world: World): void {
       world.passport.revokeDataToken(args.jti, "revoked via MCP");
       saveWorld(world);
       return text({ revoked: args.jti });
+    },
+  );
+
+  server.registerTool(
+    "revoke_all_data_tokens",
+    {
+      description:
+        "User revokes ALL of the agent's active Data Tokens at once — instantly cutting off the agent's authority. Every subsequent presentation is denied until a new grant is issued. Use this to fully de-authorize the agent.",
+      inputSchema: {},
+    },
+    async () => {
+      const revoked = world.passport.revokeAllDataTokens("revoked via MCP (all)");
+      saveWorld(world);
+      return text({ revokedCount: revoked.length, revoked });
     },
   );
 

@@ -1,4 +1,5 @@
-/** Throwaway: spawn the MCP server over stdio and drive it like a client. */
+/** Throwaway: spawn the MCP server over stdio and drive it like a client.
+ *  Reproduces the multi-grant case and confirms the fixes (usedToken + revoke_all). */
 import fs from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -27,15 +28,26 @@ async function call(name: string, args: Record<string, unknown> = {}): Promise<s
   return txt;
 }
 
-await call("get_agent_identity");
+// Two grants pile up (this is what happens across un-reset demo runs).
 await call("issue_data_token");
-await call("request_purchase", { item: "Bottle of Whisky" });
-const list = await call("list_data_tokens");
-const jti = (JSON.parse(list) as Array<{ jti: string }>)[0]?.jti;
-if (jti) {
-  await call("revoke_data_token", { jti });
-  await call("request_purchase", { item: "More whisky" });
-}
-await call("get_audit_log");
+await call("issue_data_token");
+
+const buy1 = JSON.parse(await call("request_purchase", { item: "Bottle of Whisky" })) as {
+  usedToken: string;
+  approved: boolean;
+};
+console.log(`   -> approved with token ${buy1.usedToken}`);
+
+// Revoke ONLY the grant just used — the agent should fall back to the other grant.
+await call("revoke_data_token", { jti: buy1.usedToken });
+const buy2 = JSON.parse(await call("request_purchase", { item: "Another bottle" })) as {
+  approved: boolean;
+};
+console.log(buy2.approved ? "   -> still APPROVED via the OTHER grant (correct multi-grant behaviour)" : "   -> denied");
+
+// Cut the agent off entirely.
+await call("revoke_all_data_tokens");
+const buy3 = JSON.parse(await call("request_purchase", { item: "One more" })) as { approved: boolean };
+console.log(buy3.approved ? "   -> UNEXPECTED approve" : "   -> DENIED after revoke_all (expected)");
 
 await client.close();

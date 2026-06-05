@@ -55,7 +55,7 @@ Requires Node 20+ (developed on Node 22).
 ```bash
 npm install
 cp .env.example .env        # optional: paste your T3 sandbox token as T3_API_KEY
-npm test                    # 15 tests: crypto loop + full security model
+npm test                    # 16 tests: crypto loop + full security model
 npm run demo                # the end-to-end story, in one process
 ```
 
@@ -79,7 +79,7 @@ claude mcp add facet -- npx tsx src/agent/mcp-server.ts
 
 Then ask Claude: *"Show me your agent identity, grant yourself a data token, and buy a bottle of whisky."* It will call `get_agent_identity`, `issue_data_token`, and `request_purchase`, and you'll see it prove eligibility without leaking PII. See [`docs/DEMO.md`](docs/DEMO.md).
 
-**Tools:** `get_agent_identity`, `get_marketplace_policy`, `list_data_tokens`, `issue_data_token`, `request_purchase`, `present_proof`, `revoke_data_token`, `get_audit_log`.
+**Tools:** `get_agent_identity`, `get_marketplace_policy`, `list_data_tokens`, `issue_data_token`, `request_purchase`, `present_proof`, `revoke_data_token`, `revoke_all_data_tokens`, `get_audit_log`.
 
 ## Architecture
 

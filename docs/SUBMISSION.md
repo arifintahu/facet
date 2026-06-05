@@ -13,7 +13,7 @@ Agents that act for us currently must either receive our raw identity data (a pr
 
 ## What we built
 
-- A **TypeScript MCP server** (`facet`) exposing 8 tools: `get_agent_identity`, `get_marketplace_policy`, `list_data_tokens`, `issue_data_token`, `request_purchase`, `present_proof`, `revoke_data_token`, `get_audit_log`.
+- A **TypeScript MCP server** (`facet`) exposing 9 tools: `get_agent_identity`, `get_marketplace_policy`, `list_data_tokens`, `issue_data_token`, `request_purchase`, `present_proof`, `revoke_data_token`, `revoke_all_data_tokens`, `get_audit_log`.
 - A **mock age- + KYC-gated marketplace** verifier and a **CLI** so the whole story runs with `npm run demo` and inside Claude.
 - A faithful implementation of T3N's **Data Token** (user-signed, scoped, time-boxed, usage-limited, revocable) and **Smart Verifiable Credential** (attribute-condition disclosure) concepts.
 
@@ -26,7 +26,7 @@ Issues a BBS+ credential with `@terminal3/bbs_vc` `createBbsCredential`; identit
 Eight properties, each enforced by the verifier independently of the agent and each covered by a test:
 minimal disclosure · scope enforcement + PII guard · validity window · revocation · integrity · replay resistance (agent-signed challenge) · agent/audience binding · tamper-evident PII-free audit.
 
-The selective-disclosure crypto is **fully local and deterministic** — the demo does not depend on Terminal 3's servers, so it cannot flake. 15 automated tests; clean `tsc --strict`; no secrets in source; graceful degradation when the hosted API is down.
+The selective-disclosure crypto is **fully local and deterministic** — the demo does not depend on Terminal 3's servers, so it cannot flake. 16 automated tests; clean `tsc --strict`; no secrets in source; graceful degradation when the hosted API is down.
 
 ## Creativity (30%)
 
@@ -36,7 +36,7 @@ To our knowledge the **first MCP wrapper of the Terminal 3 Agent Auth SDK** (the
 
 ```bash
 npm install
-npm test          # 15 tests
+npm test          # 16 tests
 npm run demo      # end-to-end story
 # In Claude: open the repo (auto-detects .mcp.json) and ask the agent to grant itself a
 # token and buy age-restricted wine — watch it prove eligibility without leaking PII.

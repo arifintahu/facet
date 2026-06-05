@@ -113,6 +113,22 @@ export class Passport {
     this.audit.append(this.agent.did, "grant_revoked", { jti, reason: reason ?? null });
   }
 
+  /** User revokes every active Data Token at once — instantly cuts off the agent. */
+  revokeAllDataTokens(reason = "revoke-all"): string[] {
+    const revoked: string[] = [];
+    for (const { token } of this.tokens.values()) {
+      const jti = token.payload.jti;
+      if (!this.revocation.isRevoked(jti)) {
+        this.revocation.revoke(jti, reason);
+        revoked.push(jti);
+      }
+    }
+    if (revoked.length > 0) {
+      this.audit.append(this.agent.did, "grants_revoked_all", { count: revoked.length, jtis: revoked });
+    }
+    return revoked;
+  }
+
   /**
    * Prepare a presentation for a verifier challenge using an eligible Data Token,
    * disclosing only the required claims (minimal disclosure). Throws if no active,

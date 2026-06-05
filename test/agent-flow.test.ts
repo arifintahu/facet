@@ -309,3 +309,44 @@ describe("integrity & privacy guards", () => {
     expect(outcome.reasons.join(" ")).toMatch(/forbidden claim 'birthDate'/);
   });
 });
+
+describe("multi-grant revocation", () => {
+  it("revoking one grant leaves another usable; revoke-all denies", async () => {
+    const { passport, verifier } = await setup();
+    const t1 = await passport.issueDataToken({
+      reveal: REQUIRED,
+      verifier: "t3-marketplace",
+      purpose: "age-restricted-purchase",
+    });
+    const t2 = await passport.issueDataToken({
+      reveal: REQUIRED,
+      verifier: "t3-marketplace",
+      purpose: "age-restricted-purchase",
+    });
+
+    // Revoking only the first grant must NOT stop the agent — the second is still valid.
+    passport.revokeDataToken(t1.payload.jti);
+    const offer1 = verifier.createChallenge();
+    const env = await passport.preparePresentation({
+      item: "Wine",
+      verifierId: offer1.verifierId,
+      challenge: offer1.challenge,
+      requiredClaims: offer1.requiredClaims,
+    });
+    expect(env.dataToken.payload.jti).toBe(t2.payload.jti); // fell back to the remaining grant
+    expect((await verifier.evaluate(env)).approved).toBe(true);
+
+    // Revoking ALL grants leaves the agent with no authority — it refuses to present.
+    const revoked = passport.revokeAllDataTokens();
+    expect(revoked).toContain(t2.payload.jti);
+    const offer2 = verifier.createChallenge();
+    await expect(
+      passport.preparePresentation({
+        item: "Wine",
+        verifierId: offer2.verifierId,
+        challenge: offer2.challenge,
+        requiredClaims: offer2.requiredClaims,
+      }),
+    ).rejects.toThrow(/No active Data Token/);
+  });
+});

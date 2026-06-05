@@ -50,9 +50,9 @@ A project-scoped `.mcp.json` is already in the repo root:
 
 → `present_proof` → `cryptographicallyValid: true`, PII absent.
 
-> "Now revoke that grant and try to buy again."
+> "Now revoke all my grants and try to buy again."
 
-→ `revoke_data_token`, `request_purchase` → **denied**.
+→ `revoke_all_data_tokens`, `request_purchase` → **denied**. (Revoking a *single* grant while another is still active will approve via the other — that's correct; `revoke_all_data_tokens` cuts the agent off entirely. Each `request_purchase` also returns `usedToken` so you know which grant was used.)
 
 > "Show me the audit log and confirm it hasn't been tampered with."
 
