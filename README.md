@@ -123,7 +123,7 @@ Each property has a dedicated test in [`test/agent-flow.test.ts`](test/agent-flo
 
 ## Bug & documentation-gap report
 
-While building this we kept a detailed log for the **$200 Bug Discovery** track: [`docs/BUGS.md`](docs/BUGS.md) — 19 findings spanning onboarding (test token returns 401, dashboard under maintenance), the SDK (no exported holder-derive, hardcoded BBS nonce, vulnerable transitive deps, README errors), broken links, and conceptual gaps (revocation undocumented).
+While building this we kept a detailed log for the **Bug Discovery** track: [`docs/BUGS.md`](docs/BUGS.md) — 19 findings spanning onboarding (test token returns 401, dashboard under maintenance), the SDK (no exported holder-derive, hardcoded BBS nonce, vulnerable transitive deps, README errors), broken links, and conceptual gaps (revocation undocumented).
 
 ## Limitations (honest notes)
 
